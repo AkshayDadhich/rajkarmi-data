@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RajKarmi ऐप में खोलें</title>
+<meta name="description" content="RajKarmi — राजस्थान के सरकारी कर्मचारियों के लिए वेतन, DA, अवकाश कैलेंडर, पेंशन व इनकम टैक्स कैलकुलेटर।">
+<meta property="og:title" content="RajKarmi · राज कर्मी ऐप">
+<meta property="og:description" content="वेतन, DA, अवकाश कैलेंडर, सैंडविच छुट्टियाँ, पेंशन व इनकम टैक्स — राजस्थान के कर्मचारियों के लिए फ्री ऐप।">
+<style>
+  :root { --brand: #1E1A78; --accent: #5A46D6; --gold: #FFB81C; --text: #16143C; --muted: #565A7A; --bg: #F5F4FB; --card: #fff; }
+  @media (prefers-color-scheme: dark) {
+    :root { --text: #EDEBFA; --muted: #B4B2CC; --bg: #12112A; --card: #1E1C40; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+         padding: 16px; background: var(--bg); color: var(--text);
+         font-family: "Mukta", "Noto Sans Devanagari", system-ui, sans-serif; }
+  .card { width: 100%; max-width: 380px; background: var(--card); border-radius: 20px; overflow: hidden;
+          box-shadow: 0 10px 30px rgba(30, 26, 120, .18); text-align: center; }
+  header { background: linear-gradient(135deg, var(--brand), var(--accent)); color: #fff; padding: 24px 20px; }
+  header h1 { margin: 0; font-size: 24px; }
+  header p { margin: 4px 0 0; opacity: .85; font-size: 14px; }
+  main { padding: 20px; }
+  #what { font-size: 16px; font-weight: 700; margin: 0 0 16px; }
+  a.btn { display: block; padding: 14px; border-radius: 14px; font-weight: 700; font-size: 16px;
+          text-decoration: none; margin-top: 10px; }
+  .open { background: #128C4B; color: #fff; }
+  .store { background: var(--gold); color: var(--brand); }
+  small { display: block; color: var(--muted); margin-top: 14px; font-size: 13px; line-height: 1.5; }
+</style>
+</head>
+<body>
+<div class="card">
+  <header>
+    <h1>RajKarmi · राज कर्मी</h1>
+    <p>राजस्थान के सरकारी कर्मचारियों का अपना ऐप</p>
+  </header>
+  <main>
+    <p id="what">ऐप खोल रहे हैं…</p>
+    <a class="btn open" id="open" href="#">RajKarmi ऐप में खोलें</a>
+    <a class="btn store" id="store" href="https://play.google.com/store/apps/details?id=com.akykushagra.rajkarmiapp">Play Store से फ्री डाउनलोड करें</a>
+    <small>वेतन · DA · अवकाश कैलेंडर · सैंडविच छुट्टियाँ · पेंशन · इनकम टैक्स</small>
+  </main>
+</div>
+<script>
+  (function () {
+    var pkg = 'com.akykushagra.rajkarmiapp';
+    var store = 'https://play.google.com/store/apps/details?id=' + pkg;
+    var params = new URLSearchParams(location.search);
+    var labels = { calendar: 'अवकाश कैलेंडर', salary: 'वेतन कैलकुलेटर', arrear: 'DA एरियर कैलकुलेटर',
+                   pension: 'पेंशन कैलकुलेटर', payfix: 'वेतन निर्धारण', tax: 'इनकम टैक्स', news: 'सरकारी समाचार' };
+    var s = params.get('s');
+    // Only pass on what the app understands.
+    var query = new URLSearchParams();
+    ['s', 'm', 'id'].forEach(function (k) { if (params.get(k)) query.set(k, params.get(k)); });
+    var qs = query.toString();
+    var what = document.getElementById('what');
+    what.textContent = labels[s] ? labels[s] + ' — ऐप में खोलें' : 'RajKarmi ऐप';
+
+    var isAndroid = /Android/i.test(navigator.userAgent);
+    var appUrl = isAndroid
+      ? 'intent://open' + (qs ? '?' + qs : '') + '#Intent;scheme=rajkarmi;package=' + pkg +
+        ';S.browser_fallback_url=' + encodeURIComponent(store) + ';end'
+      : store;
+    document.getElementById('open').href = appUrl;
+    if (isAndroid) location.replace(appUrl);
+  })();
+</script>
+</body>
+</html>
