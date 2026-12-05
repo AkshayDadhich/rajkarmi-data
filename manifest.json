@@ -1,16 +1,26 @@
 {
   "holidays": {
-    "version": 1,
+    "version": 2,
     "years": [
-      2026
+      2026,
+      2027
     ]
   },
   "da": {
     "version": 2,
     "history": [
-      { "from": "2025-07-01", "percent": 58 },
-      { "from": "2026-01-01", "percent": 60 },
-      { "from": "2026-07-01", "percent": 63 }
+      {
+        "from": "2025-07-01",
+        "percent": 58
+      },
+      {
+        "from": "2026-01-01",
+        "percent": 60
+      },
+      {
+        "from": "2026-07-01",
+        "percent": 63
+      }
     ]
   }
 }
