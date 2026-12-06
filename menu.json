@@ -1,0 +1,41 @@
+{
+  "_help": "Format: see the 'menu.json' section of README.md",
+  "utilities": [
+    "tax",
+    "pay8",
+    "salary",
+    "arrear",
+    "payfix",
+    "pension",
+    "siloan",
+    "days",
+    "about"
+  ],
+  "quick": [
+    { "id": "tax", "subtitle": { "hi": "आयकर गणना प्रपत्र", "en": "Tax computation sheet" } },
+    "calendar",
+    "salary",
+    "pay8",
+    "arrear",
+    "news"
+  ],
+  "highlights": [
+    {
+      "id": "calendar",
+      "from": "2026-12-26",
+      "to": "2027-01-10",
+      "title": { "hi": "नया साल — 2027 का अवकाश कैलेंडर", "en": "New year — the 2027 holiday calendar" },
+      "subtitle": { "hi": "सभी सरकारी छुट्टियाँ व सैंडविच अलर्ट", "en": "Every govt holiday and sandwich alert" },
+      "badge": { "hi": "नया साल", "en": "New year" }
+    },
+    {
+      "id": "tax",
+      "from": "2026-12-01",
+      "to": "2027-02-28",
+      "title": { "hi": "आयकर गणना प्रपत्र 2026-27", "en": "Income tax sheet 2026-27" },
+      "subtitle": { "hi": "GA-55 PDF से अपने-आप भरें · PDF / WhatsApp", "en": "Fill it from your GA-55 PDF · PDF / WhatsApp" },
+      "badge": { "hi": "आयकर सीज़न", "en": "Tax season" }
+    }
+  ],
+  "strings": {}
+}
